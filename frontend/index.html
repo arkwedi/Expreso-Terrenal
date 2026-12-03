@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
-<title>DQX - Traducción ES</title>
+<title>Expreso-Terrenal - Traducción ES</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <style>
   .file-link {
@@ -38,6 +38,13 @@
     --progress-yellow-bar: #eab308;
     --progress-green-bg: #f0fdf4;
     --progress-green-bar: #22c55e;
+
+    --ref: #334155;
+    --rules-text: #991b1b;
+    --rules-border: #fca5a5;
+    --range-red-border: #fca5a5;
+    --range-yellow-border: #fde047;
+    --range-green-border: #86efac;
   }
 
   * { box-sizing: border-box; }
@@ -48,8 +55,8 @@
 
   header {
     background: var(--bg); border-bottom: 1px solid var(--border);
-    padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 12px;
-    align-items: center; position: sticky; top: 0; z-index: 20;
+    padding: 12px 20px; display: flex; flex-direction: column; gap: 10px;
+    align-items: stretch; position: sticky; top: 0; z-index: 20;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
   }
 
@@ -73,8 +80,13 @@
   button.primary:hover { background: var(--accent-hover); }
   button:disabled { opacity: 0.5; cursor: not-allowed; }
 
-  #search { flex: 1; min-width: 200px; }
   .spacer { flex: 1; }
+
+  /* Cluster derecho: siempre junto y sin saltar de línea; el botón Guardar reserva su espacio (visibility). */
+  .header-right { display: flex; align-items: center; gap: 12px; margin-left: auto; flex-shrink: 0; position: relative; flex-wrap: nowrap; }
+  .header-right > * { flex-shrink: 0; white-space: nowrap; }
+  #batchSaveBtn { min-width: 205px; }
+  #userLabel { cursor: pointer; max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
 
   .user-badge {
     font-size: 12px; color: var(--text-muted); background: var(--bg-alt);
@@ -91,7 +103,7 @@
   main { padding: 16px 20px 40px; max-width: 1600px; margin: 0 auto; }
 
   #rules {
-    background: var(--warn-bg); border: 1px solid #fca5a5; color: #991b1b;
+    background: var(--warn-bg); border: 1px solid var(--rules-border); color: var(--rules-text);
     padding: 12px 16px; margin-bottom: 16px; border-radius: 8px; font-size: 12.5px;
   }
   #rules b { display: block; margin-bottom: 4px; font-weight: 600; }
@@ -144,9 +156,9 @@
     display: flex; align-items: center; border: 1px solid var(--border);
     border-radius: 8px; padding: 12px 16px; background: var(--bg); cursor: pointer;
   }
-  .file-card.range-red { background-color: var(--progress-red-bg); border-color: #fca5a5; }
-  .file-card.range-yellow { background-color: var(--progress-yellow-bg); border-color: #fde047; }
-  .file-card.range-green { background-color: var(--progress-green-bg); border-color: #86efac; }
+  .file-card.range-red { background-color: var(--progress-red-bg); border-color: var(--range-red-border); }
+  .file-card.range-yellow { background-color: var(--progress-yellow-bg); border-color: var(--range-yellow-border); }
+  .file-card.range-green { background-color: var(--progress-green-bg); border-color: var(--range-green-border); }
   .file-card-info { width: 260px; flex-shrink: 0; }
   .file-card-title { font-weight: 700; font-size: 14px; color: var(--text); }
   .file-card-count { font-size: 11.5px; color: var(--text-muted); }
@@ -162,7 +174,6 @@
   .status-badge.pendiente { background: var(--bg-alt); color: var(--text-muted); }
   .status-badge.borrador_mt { background: #fef3c7; color: #92400e; }
   .status-badge.traducido { background: var(--ok-bg); color: var(--ok); }
-  .status-badge.revisado { background: #dbeafe; color: #1e40af; }
   .action-btn-link { font-size: 11px; color: var(--accent); cursor: pointer; text-decoration: underline; background: none; border: 0; padding: 0; }
 
   .modal-overlay {
@@ -198,7 +209,7 @@
   }
   td { border-bottom: 1px solid var(--border); padding: 10px 12px; vertical-align: top; background: #fff; }
   tr.selected-row td { background-color: #f0f9ff; }
-  td.ref { color: #334155; white-space: pre-wrap; max-width: 280px; font-size: 12.5px; word-break: break-word; }
+  td.ref { color: var(--ref); white-space: pre-wrap; max-width: 280px; font-size: 12.5px; word-break: break-word; }
   td.es-cell { min-width: 320px; }
 
   textarea.es-input {
@@ -286,13 +297,133 @@
     background: var(--warn);
     color: white;
   }
+
+  /* ───── Tema oscuro ───── */
+  :root { --sel: #f0f9ff; --th-bg: #f8fafc; --hover: #f1f5f9; --mark: #fef08a; }
+  [data-theme="dark"] {
+    --border: #334155; --border-strong: #475569;
+    --bg: #0f172a; --bg-alt: #020617; --text: #e2e8f0; --text-muted: #94a3b8;
+    --warn: #f87171; --warn-bg: #3b1212; --ok: #4ade80; --ok-bg: #0f2a1a;
+    --accent: #3b82f6; --accent-hover: #60a5fa;
+    --progress-red-bg: #2a1215; --progress-yellow-bg: #2a2410; --progress-green-bg: #0f2a1a;
+    --sel: #172554; --th-bg: #1e293b; --hover: #1e293b; --mark: #854d0e;
+    --ref: #cbd5e1; --rules-text: #fecaca; --rules-border: #7f1d1d;
+    --range-red-border: #7f1d1d; --range-yellow-border: #854d0e; --range-green-border: #166534;
+    color-scheme: dark;
+  }
+  [data-theme="dark"] .role-badge.suggester { background: #422006; color: #fcd34d; }
+  [data-theme="dark"] .role-badge.editor { background: #1e3a8a; color: #bfdbfe; }
+  [data-theme="dark"] .role-badge.admin { background: #500724; color: #fbcfe8; }
+  [data-theme="dark"] #authScreen, [data-theme="dark"] #pendingScreen { box-shadow: none; }
+  [data-theme="dark"] .file-link { color: #60a5fa; }
+  [data-theme="dark"] .status-badge.borrador_mt { background: #422006; color: #fcd34d; }
+  [data-theme="dark"] textarea.es-input.has-invalid-chars { background-color: #3b1212; }
+  [data-theme="dark"] #authTabs button { background: #1e293b; color: #94a3b8; border-color: #334155; }
+  [data-theme="dark"] #authTabs button.active { background: #00a8a9; color: #fff; }
+  input, select, textarea { background: var(--bg); color: var(--text); }
+  textarea.es-input { color: var(--text); }
+  th { background: var(--th-bg) !important; }
+  td { background: var(--bg) !important; }
+  tr.selected-row td { background-color: var(--sel) !important; }
+  mark { background: var(--mark); color: inherit; padding: 0 1px; border-radius: 2px; }
+
+  /* ───── Header ───── */
+  .header-main { display: flex; gap: 12px; align-items: center; flex-wrap: nowrap; min-width: 0; }
+  .header-main > * { min-width: 0; }
+  .header-main > .home-logo, .header-main > .btn-pair, .header-main > .status-picker-wrap { flex-shrink: 0; white-space: nowrap; }
+  @media (max-width: 1150px) { .header-main { flex-wrap: wrap; } }
+  .search-group { display: flex; gap: 6px; align-items: center; flex: 1 1 360px; min-width: 200px; max-width: 440px; }
+  .search-group #search { flex: 1; min-width: 70px; }
+  .search-group select { width: 78px; padding: 7px 6px; }
+  button.green { background: var(--ok); color: #fff; border-color: var(--ok); }
+  button.green:hover { filter: brightness(1.1); background: var(--ok); }
+  button.green.active, #toggleAdvSearch.active { box-shadow: 0 0 0 3px rgba(37,99,235,0.25); }
+  .header-row2 { display: flex; gap: 20px; flex-wrap: wrap; }
+  .header-row2:empty, .header-row2.hidden { display: none; }
+  .row2-block { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .row2-block label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+  #replaceInput { min-width: 260px; }
+  header { position: sticky; }
+  .file-picker-wrap { position: relative; flex: 0 1 230px; min-width: 140px; }
+  .file-picker-wrap input { width: 100%; }
+
+  /* ───── Selector de archivos por categoría ───── */
+  .file-picker {
+    display: none; position: absolute; top: calc(100% + 4px); left: 0; z-index: 500;
+    width: 460px; max-width: 92vw; max-height: 60vh; overflow-y: auto;
+    background: var(--bg); border: 1px solid var(--border-strong); border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25); padding: 6px; font-size: 12.5px;
+  }
+  .file-picker.open { display: block; }
+  .file-picker details { margin-bottom: 2px; }
+  .file-picker summary { cursor: pointer; font-weight: 700; padding: 5px 6px; border-radius: 4px; display: flex; gap: 8px; align-items: center; }
+  .file-picker summary:hover, .pk-file:hover { background: var(--hover); }
+  .file-picker summary .pk-count { color: var(--text-muted); font-weight: 400; font-size: 11px; }
+  .pk-all { margin-left: auto; font-size: 11px; padding: 2px 8px; }
+  .pk-sub { margin-left: 14px; }
+  .pk-sub-title { font-weight: 600; color: var(--text-muted); padding: 4px 6px 2px; display: flex; gap: 8px; align-items: center; font-size: 12px; }
+  .pk-file { padding: 4px 6px 4px 22px; cursor: pointer; border-radius: 4px; }
+  .pk-file small { display: block; color: var(--text-muted); font-size: 11px; }
+  .pk-file.current { background: var(--sel); }
+  .pk-clear { width: 100%; margin-bottom: 4px; }
+  .pk-empty { padding: 12px; color: var(--text-muted); text-align: center; }
+
+  /* ───── Dashboard ───── */
+  .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; font-size: 14px; color: var(--text-muted); }
+  .crumb { font-size: 14px; font-weight: 600; padding: 5px 14px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--bg); color: var(--accent); cursor: pointer; }
+  .crumb:hover { background: var(--hover); }
+  .crumb.current { background: var(--accent); color: #fff; border-color: var(--accent); cursor: default; }
+  .crumb-sep { color: var(--text-muted); font-size: 18px; line-height: 1; }
+  .breadcrumb a { color: var(--accent); cursor: pointer; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .file-card-desc { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; max-width: 250px; }
+  .file-card.group { border-left: 4px solid var(--accent); }
+
+  /* ───── Celdas de referencia ───── */
+  td.ref { position: relative; padding-bottom: 30px; }
+  .copy-btn { position: absolute; right: 6px; bottom: 5px; font-size: 11px; padding: 2px 8px; }
+  .file-desc { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  /* ───── Paginación ───── */
+  #pager input.page-jump { width: 52px; text-align: center; padding: 6px 4px; }
+  #pager .pager-count { font-size: 12px; color: var(--text-muted); margin-left: 8px; }
+
+  /* ───── Modal reemplazo ───── */
+  tr.fr-invalid td { opacity: 0.55; }
+  .fr-note { color: #d97706; font-weight: 600; font-size: 11px; }
+  .fr-tag { font-size: 10.5px; font-weight: 700; color: var(--text-muted); border: 1px solid var(--border-strong); border-radius: 4px; padding: 0 4px; margin-left: 6px; }
+
+  /* ───── Iconos SVG (sin emojis) ───── */
+  .ico { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  button.with-icon { display: inline-flex; align-items: center; gap: 6px; }
+  .btn-pair { display: inline-flex; }
+  .btn-pair button:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .btn-pair button:last-child { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: -1px; }
+  .btn-pair button.active { position: relative; z-index: 1; }
+  .logo-img { height: 26px; width: auto; display: block; }
+  #logoFallback { display: none; align-items: center; }
+  #logoFallback svg { width: 26px; height: 26px; display: block; }
+
+  /* ───── Filtro de estado (lista con ticks) ───── */
+  .status-picker-wrap { position: relative; }
+  .status-picker {
+    display: none; position: absolute; top: calc(100% + 4px); left: 0; z-index: 500; min-width: 210px;
+    background: var(--bg); border: 1px solid var(--border-strong); border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25); padding: 6px; font-size: 12.5px;
+  }
+  .status-picker.open { display: block; }
+  .status-picker label { display: flex; gap: 8px; align-items: center; padding: 5px 8px; border-radius: 4px; cursor: pointer; }
+  .status-picker label:hover { background: var(--hover); }
+  .status-picker .sp-sep { height: 1px; background: var(--border); margin: 4px 0; }
+  .status-picker .sp-link { font-size: 11.5px; color: var(--accent); cursor: pointer; padding: 3px 8px; display: inline-block; }
+  .fr-flag { color: var(--warn); font-weight: 700; font-size: 11px; }
 </style>
 </head>
 <body>
 
 <!-- AUTH SCREEN -->
 <div id="authScreen" style="display:none;">
-  <h1>DQX Hispano</h1>
+  <h1>Expreso-Terrenal</h1>
   <p>Inicia sesión o crea una cuenta para colaborar en la traducción.</p>
   <div id="authTabs">
     <button id="tabLogin" class="active">Ingresar</button>
@@ -312,7 +443,6 @@
 
 <!-- PENDING SCREEN -->
 <div id="pendingScreen" style="display:none;">
-  <div style="font-size:32px; margin-bottom:8px;">⏳</div>
   <h1>Cuenta creada, esperando aprobación</h1>
   <p>Un administrador revisará tu solicitud pronto.</p>
   <button id="pendingLogout">Cerrar sesión</button>
@@ -322,88 +452,115 @@
 <div id="appScreen" style="display:none;">
 
 <header>
+<div class="header-main">
   <a class="home-logo" id="homeBtn" title="Ir al Dashboard principal">
-    <span>🛡️</span> <span>DQX Hispano</span>
+    <img class="logo-img" id="logoImg" src="logo.svg" alt="" onerror="this.style.display='none';document.getElementById('logoFallback').style.display='inline-flex';" />
+    <span id="logoFallback"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="var(--accent)"/><path d="M7 8h10M7 12h10M7 16h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
+    <span>Expreso-Terrenal</span>
   </a>
 
-  <input id="search" type="text" placeholder="Buscar texto global..." />
-  <button id="searchBtn" class="primary" type="button">Buscar</button>
+  <div class="search-group">
+    <select id="langSelect" title="Idioma donde buscar">
+      <option value="all">Todos</option>
+      <option value="ja">JA</option>
+      <option value="en">EN</option>
+      <option value="es">ES</option>
+    </select>
+    <input id="search" type="text" placeholder="Buscar texto..." />
+    <button id="searchBtn" class="primary" type="button">Buscar</button>
+  </div>
 
-  <input id="fileInput" list="fileListOptions" placeholder="Filtrar por archivo..." style="min-width:200px;" />
-  <datalist id="fileListOptions"></datalist>
+  <div class="btn-pair">
+    <button id="toggleAdvSearch" class="with-icon" type="button" title="Búsqueda avanzada">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+      Avanzada
+    </button>
+    <button id="toggleReplace" class="green with-icon" type="button" title="Buscar y reemplazar">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>
+      Reemplazar
+    </button>
+  </div>
 
-  <select id="statusSelect">
-    <option value="">Estado: Todos</option>
-    <option value="pendiente">Pendiente</option>
-    <option value="borrador_mt">Borrador MT</option>
-    <option value="traducido">Traducido</option>
-    <option value="revisado">Revisado</option>
-  </select>
+  <div class="file-picker-wrap">
+    <input id="fileInput" type="text" autocomplete="off" placeholder="Filtrar por archivo / categoría..." />
+    <div id="filePicker" class="file-picker"></div>
+  </div>
 
-  <button id="toggleAdvSearch">⚙️ Búsqueda Avanzada</button>
-
-  <div class="spacer"></div>
-
-  <button id="batchSaveBtn" class="primary" style="display:none;" disabled>Guardar seleccionados (0)</button>
-  <span id="roleBadge" class="role-badge"></span>
-  <span id="userLabel" class="user-badge"></span>
-  <div id="profileMenu" class="profile-menu">
-    <div class="profile-menu-item" id="viewSuggestions">
-      <span>📝 Ver sugerencias</span>
+  <div class="status-picker-wrap">
+    <button id="statusBtn" type="button" title="Filtrar por estado de traducción">Estado: Todos</button>
+    <div id="statusPicker" class="status-picker">
+      <label><input type="checkbox" class="sp-cb" value="pendiente" checked /> Pendiente</label>
+      <label><input type="checkbox" class="sp-cb" value="borrador_mt" checked /> Borrador MT</label>
+      <label><input type="checkbox" class="sp-cb" value="traducido" checked /> Traducido</label>
+      <div class="sp-sep"></div>
+      <span class="sp-link" id="spAll">Todos</span>
     </div>
-    <div class="profile-menu-item" id="viewContributions">
-      <span>📊 Historial de contribuciones</span>
+  </div>
+
+  <div class="header-right">
+    <button id="themeBtn" class="with-icon" type="button" title="Cambiar tema claro/oscuro"></button>
+    <button id="batchSaveBtn" class="primary" style="visibility:hidden;" disabled>Guardar seleccionados (0)</button>
+    <span id="roleBadge" class="role-badge"></span>
+    <span id="userLabel" class="user-badge"></span>
+    <div id="profileMenu" class="profile-menu">
+      <div class="profile-menu-item" id="viewSuggestions">
+        <span>Ver sugerencias</span>
+      </div>
+      <div class="profile-menu-item" id="viewContributions">
+        <span>Historial de contribuciones</span>
+      </div>
+      <div class="profile-menu-separator"></div>
+      <div class="profile-menu-item" id="viewPendingUsers">
+        <span>Usuarios pendientes</span>
+      </div>
+      <div class="profile-menu-item" id="logoutBtn">
+        <span>Cerrar sesión</span>
+      </div>
     </div>
-    <div class="profile-menu-separator"></div>
-    <div class="profile-menu-item" id="viewPendingUsers">
-      <span>👥 Usuarios pendientes</span>
+  </div>
+
+</div>
+
+  <div id="headerRow2" class="header-row2">
+    <div id="replaceWrap" class="row2-block" style="display:none;">
+      <label>Reemplazar por:</label>
+      <input id="replaceInput" type="text" placeholder="Texto nuevo en ES..." />
+      <button id="frPreviewBtn" class="primary" type="button">Vista previa</button>
     </div>
-    <div class="profile-menu-item" id="logoutBtn">
-      <span>🚪 Cerrar sesión</span>
+    <div id="advWrap" class="row2-block" style="display:none;">
+      <label>Regla:</label>
+      <select id="advMatchType">
+        <option value="contains">Contiene término</option>
+        <option value="starts">Empieza con</option>
+        <option value="ends">Termina con</option>
+        <option value="exact">Exacto</option>
+      </select>
+      <label>Revisar:</label>
+      <select id="ruleSelect" title="Filtra líneas que rompen reglas">
+        <option value="">Sin filtro</option>
+        <option value="too_long">Línea más larga que el límite</option>
+        <option value="empty_translated">Traducido con ES vacío</option>
+        <option value="invalid_chars">Caracteres no habilitados</option>
+        <option value="any">Cualquier infracción</option>
+      </select>
+      <button id="resetAdvSearch" type="button">Limpiar</button>
     </div>
   </div>
 </header>
 
 <main>
-  <div id="rules">
-    <b>Reglas de traducción al español</b>
-    El texto debe verse igual que el resultado de normalizar a ASCII (sin eñe, sin vocales acentuadas, sin ¿ ¡ ni caracteres especiales) para prevenir fallos en el juego.
-  </div>
-
-  <div id="advSearchPanel">
-    <div class="adv-grid" style="margin-bottom: 12px;">
-      <label>
-        Coincidencia:
-        <select id="advMatchType">
-          <option value="contains">Contiene término</option>
-          <option value="exact">Palabra exacta</option>
-          <option value="starts">Empieza con</option>
-          <option value="ends">Termina con</option>
-        </select>
-      </label>
-
-      <button id="applyAdvSearch" class="primary">Aplicar filtros</button>
-      <button id="resetAdvSearch">Limpiar</button>
-    </div>
-
-    <hr style="border:0; border-top:1px solid var(--border); margin: 12px 0;">
-
-    <div class="adv-grid">
-      <strong style="font-size:12px;">Buscar y Reemplazar (En vista actual o por término):</strong>
-      <input id="frFindText" type="text" placeholder="Texto a reemplazar..." style="width: 180px;" />
-      <input id="frReplaceText" type="text" placeholder="Reemplazar por..." style="width: 180px;" />
-      <button id="frPreviewBtn" class="primary">Vista previa cambios</button>
-    </div>
-  </div>
-
-  <!-- DASHBOARD CONTAINER -->
   <div id="dashboardView">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
-      <h2 style="font-size:16px; margin:0; color:var(--text);">Progreso de Traducción por Archivo</h2>
+      <div>
+        <h2 style="font-size:16px; margin:0 0 4px; color:var(--text);">Progreso de Traducción</h2>
+        <div id="dashBreadcrumb" class="breadcrumb"></div>
+      </div>
 
       <div style="display:flex; align-items:center; gap:8px;">
+        <button id="dashViewEntriesBtn" style="display:none;">Ver entradas en el editor</button>
         <label for="sortDashboardSelect" style="font-weight:600; color:var(--text-muted); font-size:12px;">Ordenar por:</label>
         <select id="sortDashboardSelect" style="padding:5px 10px; font-size:12px;">
+          <option value="catalog">Orden del catálogo</option>
           <option value="name_asc">Nombre (A-Z)</option>
           <option value="name_desc">Nombre (Z-A)</option>
           <option value="pct_desc">Progreso (Mayor a Menor)</option>
@@ -417,19 +574,20 @@
 
   <!-- TABLA DE EDICIÓN CONTAINER -->
   <div id="editorView" style="display:none;">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:10px; flex-wrap:wrap;">
       <button id="backToDashBtn">← Volver al Dashboard</button>
       <span id="currentEditorFileLabel" style="font-weight:600; color:var(--text-muted);"></span>
+      <span id="resultInfo" style="font-size:12px; color:var(--text-muted);"></span>
     </div>
     <div class="table-container">
       <table id="mainTable">
         <thead>
           <tr>
             <th style="width:40px; text-align:center;"><input type="checkbox" id="selectAllCheckbox" /></th>
-            <th style="width:110px;">ID / Archivo</th>
-            <th style="width:25%;">JA (Referencia)</th>
-            <th style="width:25%;">EN (Referencia)</th>
-            <th>ES (Editable)</th>
+            <th style="width:150px;">ID / Archivo</th>
+            <th style="width:25%;">JA</th>
+            <th style="width:25%;">EN</th>
+            <th>ES</th>
             <th style="width:130px;">Estado / Historial</th>
           </tr>
         </thead>
@@ -453,8 +611,8 @@
           <tr>
             <th style="width:60px;">ID</th>
             <th style="width:150px;">Archivo - ID</th>
-            <th style="width:25%;">EN (Original)</th>
-            <th style="width:25%;">ES (Propone)</th>
+            <th style="width:25%;">EN original</th>
+            <th style="width:25%;">ES propuesto</th>
             <th style="width:100px;">Estado</th>
             <th style="width:100px;">Acciones</th>
           </tr>
@@ -517,7 +675,7 @@
 </div>
 
 <footer>
-  Repositorio del proyecto: <a href="https://github.com/arkwedi/dqx-hispano" target="_blank" rel="noopener">https://github.com/arkwedi/dqx-hispano</a>
+  Repositorio del proyecto: <a href="https://github.com/arkwedi/Expreso-Terrenal" target="_blank" rel="noopener">https://github.com/arkwedi/Expreso-Terrenal</a>
 </footer>
 
 </div>
@@ -532,16 +690,21 @@
 
 <!-- MODAL DE VISTA PREVIA FIND & REPLACE -->
 <div id="frModalOverlay" class="modal-overlay">
-  <div class="modal-box" style="max-width: 850px;">
-    <h3>Vista previa de Reemplazo Masivo <span class="close-btn" id="closeFrModal">✕</span></h3>
-    <p id="frMatchCountMsg" style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;"></p>
-    <div class="table-container" style="max-height: 50vh; margin-bottom: 15px;">
+  <div class="modal-box" style="max-width: 1000px;">
+    <h3>Reemplazo masivo <span class="close-btn" id="closeFrModal">✕</span></h3>
+    <p id="frMatchCountMsg" style="font-size: 12px; color: var(--text-muted); margin: 0 0 8px;"></p>
+    <div style="display:flex; gap:14px; align-items:center; margin-bottom:8px; font-size:12px;">
+      <label style="display:flex; gap:6px; align-items:center;"><input type="checkbox" id="frSelectAll" checked /> Seleccionar todo</label>
+      <span id="frSelCount" style="font-weight:600;"></span>
+    </div>
+    <div class="table-container" style="max-height: 55vh; margin-bottom: 15px;">
       <table>
         <thead>
           <tr>
-            <th style="width:90px;">ID</th>
-            <th>ES (Actual)</th>
-            <th>ES (Resultado con reemplazo)</th>
+            <th style="width:36px;"></th>
+            <th style="width:170px;">Archivo / ID</th>
+            <th>Texto actual</th>
+            <th>Resultado</th>
           </tr>
         </thead>
         <tbody id="frPreviewTbody"></tbody>
@@ -549,7 +712,7 @@
     </div>
     <div style="display: flex; justify-content: flex-end; gap: 10px;">
       <button id="cancelFrBtn">Cancelar</button>
-      <button id="confirmFrBtn" class="primary">Aplicar Reemplazo</button>
+      <button id="confirmFrBtn" class="primary">Aplicar a seleccionadas</button>
     </div>
   </div>
 </div>
@@ -560,20 +723,62 @@ const SUPABASE_URL = "https://nchdmvlabsgozmyvjspb.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5jaGRtdmxhYnNnb3pteXZqc3BiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU2NzcyMDIsImV4cCI6MjEwMTI1MzIwMn0.tKyEA6TWELpKn7ngYrwObmX1cICLgaiqt4-ym6c01CA";
 const supabase_cli = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-const DASHBOARD_PAGE_SIZE = 12;
+const DASHBOARD_PAGE_SIZE = 15;
 const EDITOR_PAGE_SIZE = 25;
 const MAX_LINE_CHARS = 46;
-const INVALID_CHARS_REGEX = /[áéíóúÁÉÍÓÚñÑ¿¡]/g;
+const MAX_REPLACE_ROWS = 50000;
+
+// ── Caracteres habilitados en ES ──
+// ASCII imprimible + salto de línea + los extras de esta lista (ñ y acentos ya están permitidos).
+// Si el build experimental habilita más símbolos, agrégalos aquí y listo: guardado,
+// reemplazo masivo y el filtro "Caracteres no habilitados" usan esta misma lista.
+const ALLOWED_EXTRA_CHARS = "áéíóúÁÉÍÓÚàèìòùÀÈÌÒÙâêîôûÂÊÎÔÛäëïöüÿÄËÏÖÜãõÃÕçÇñÑ¿¡ºª";
+const INVALID_CHARS_REGEX = new RegExp("[^\\x20-\\x7E\\n" + ALLOWED_EXTRA_CHARS + "]", "g");
+function findInvalidChars(text) { return (text || "").replace(/\r/g, "").match(INVALID_CHARS_REGEX) || []; }
+function hasInvalidChars(text) { return findInvalidChars(text).length > 0; }
+
+// ── Categorías de archivos ──
+// Vienen de la vista file_catalog en Supabase (categories / subcategories / file_meta).
+// Se editan desde Supabase: display_name cambia el nombre en pantalla y sort_order el orden.
+// "Miscelaneous" no tiene subcategorías en la base: aquí se agrupa por prefijo técnico del nombre.
+const CATEGORY_RULES = [];   // sin uso (las categorías salen de file_catalog)
+const UNCATEGORIZED = "Sin categorizar";
+const MISC_CATEGORY = "Miscelaneous";
+const MISC_PREFIXES = [      // el orden define el orden en pantalla
+  ["eventTextLive", "eventTextLive*"],
+  ["eventTextSys", "eventTextSys*"],
+  ["eventTextMain", "eventTextMain*"],
+  ["subPackage", "subPackage*"],
+  ["smldt", "smldt*"]
+];
+const MISC_OTHER = "Otros";
+function miscGroup(file) {
+  const f = (file || "").toLowerCase();
+  const i = MISC_PREFIXES.findIndex(([pre]) => f.startsWith(pre.toLowerCase()));
+  return i >= 0 ? { label: MISC_PREFIXES[i][1], order: i } : { label: MISC_OTHER, order: MISC_PREFIXES.length };
+}
 
 let currentMode = "dashboard";
 let currentPage = 0;
-let totalCount = 0;
+let editorTotal = 0;
+let editorTotalCapped = false;
+let dashTotal = 0;
 let loadedRowsData = [];
 let allFilesProgress = [];
 let lastCountFiltersKey = null;
 let currentProfile = null;
-let currentSortMode = "name_asc";
-let pendingFrUpdates = [];
+let currentSortMode = "catalog";
+let fileMeta = {};
+let fileFilter = null;   // { files: [...], label, single }
+let dashCat = null;      // null = nivel de categorías
+let dashSub = null;      // null = sin elegir, "*" = todas, "" = sin subcategoría
+const ALL_STATUSES = ["pendiente", "borrador_mt", "traducido"];
+const STATUS_LABELS = { pendiente: "Pendiente", borrador_mt: "Borrador MT", traducido: "Traducido" };
+let statusSel = new Set(ALL_STATUSES);   // los tres marcados = sin filtro
+function statusParam() { return statusSel.size === ALL_STATUSES.length ? null : [...statusSel]; }
+
+const $ = (id) => document.getElementById(id);
+
 
 function escapeHtml(s) {
   return (s || "")
@@ -724,239 +929,463 @@ async function routeAfterAuth() {
   roleBadge.textContent = profile.role;
   roleBadge.className = "role-badge " + profile.role;
 
-  await loadFileOptions();
+  await Promise.all([loadFileMeta(), loadFileOptions()]);
 
   const urlParams = new URLSearchParams(window.location.search);
   const fileFromUrl = urlParams.get("file");
   if (fileFromUrl) {
-    document.getElementById("fileInput").value = fileFromUrl;
-    switchView("editor");
+    setFileFilter(fileFromUrl);
   } else {
     switchView("dashboard");
   }
 }
 
-// ═══════════════════ DASHBOARD ═══════════════════
+// ═══════════════════ ARCHIVOS: META, CATEGORÍAS Y FILTRO ═══════════════════
 
-document.getElementById("sortDashboardSelect").addEventListener("change", (e) => {
-  currentSortMode = e.target.value;
-  sortAndRenderDashboard();
-});
-
-function sortAndRenderDashboard() {
-  allFilesProgress.sort((a, b) => {
-    const nameA = (a.file || "").toLowerCase();
-    const nameB = (b.file || "").toLowerCase();
-    const pctA = a.progress_pct || 0;
-    const pctB = b.progress_pct || 0;
-
-    switch (currentSortMode) {
-      case "name_desc": return nameB.localeCompare(nameA);
-      case "pct_desc": return pctB - pctA;
-      case "pct_asc": return pctA - pctB;
-      case "name_asc":
-      default: return nameA.localeCompare(nameB);
-    }
-  });
-
-  currentPage = 0;
-  renderDashboardPage();
-  renderPager();
+async function loadFileMeta() {
+  // Las categorías y descripciones llegan con fetchFileList() desde la vista file_catalog.
 }
 
+function getFileInfo(file) {
+  const m = fileMeta[file] || {};
+  let category = m.category, subcategory = m.subcategory || "";
+  let subOrder = m.subOrder ?? 0;
+  if (category && m.catName === MISC_CATEGORY && !subcategory) {
+    const g = miscGroup(file);
+    subcategory = g.label; subOrder = g.order;
+  }
+  return {
+    description: m.description || "",
+    category: category || UNCATEGORIZED,
+    subcategory,
+    catOrder: category ? (m.catOrder ?? 0) : 9999,
+    subOrder
+  };
+}
+
+const CATALOG_COLS = "file, entry_count, translated_count, progress_pct, description, category, category_label, category_order, subcategory, subcategory_label, subcategory_order";
+const LIST_COLS = "file, entry_count, translated_count, progress_pct";
+
+async function fetchFileList() {
+  const out = [];
+  let view = "file_catalog", cols = CATALOG_COLS;
+  for (let from = 0; ; from += 1000) {
+    let { data, error } = await supabase_cli.from(view).select(cols).range(from, from + 999);
+    if (error && view === "file_catalog" && from === 0) {
+      console.warn("file_catalog no disponible, uso file_list:", error.message);
+      view = "file_list"; cols = LIST_COLS;
+      ({ data, error } = await supabase_cli.from(view).select(cols).range(from, from + 999));
+    }
+    if (error) throw error;
+    out.push(...(data || []));
+    if (!data || data.length < 1000) break;
+  }
+  fileMeta = {};
+  out.forEach(r => {
+    if (r.category_label || r.description) fileMeta[r.file] = {
+      description: r.description || "",
+      category: r.category_label || "",
+      catName: r.category || "",
+      subcategory: r.subcategory_label || "",
+      catOrder: r.category_order,
+      subOrder: r.subcategory_order
+    };
+  });
+  return out;
+}
+
+function filesOfGroup(cat, sub) {
+  return allFilesProgress.filter(f => {
+    const i = getFileInfo(f.file);
+    return i.category === cat && (sub === "*" || sub === null || i.subcategory === sub);
+  }).map(f => f.file);
+}
+
+function confirmLeave() {
+  return !hasUnsaved() || confirm("Aún tienes cambios por guardar, ¿deseas salir de la página?");
+}
+function hasUnsaved() {
+  return currentMode === "editor" && document.querySelectorAll(".row-checkbox:checked").length > 0;
+}
+window.addEventListener("beforeunload", (e) => {
+  if (hasUnsaved()) { e.preventDefault(); e.returnValue = ""; }
+});
+
+function setFileFilter(fileName) {
+  if (!confirmLeave()) return;
+  const info = getFileInfo(fileName);
+  fileFilter = { files: [fileName], label: fileName, single: fileName, desc: info.description };
+  $("fileInput").value = fileName;
+  closeFilePicker();
+  switchView("editor", true);
+}
+function setFileGroup(cat, sub) {
+  if (!confirmLeave()) return;
+  const files = filesOfGroup(cat, sub);
+  const label = cat + (sub && sub !== "*" ? " › " + sub : "");
+  fileFilter = { files, label, single: null };
+  $("fileInput").value = label;
+  closeFilePicker();
+  switchView("editor", true);
+}
+function clearFileFilter() {
+  fileFilter = null;
+  $("fileInput").value = "";
+  closeFilePicker();
+}
+
+let pickerQuery = "";
+function openFilePicker() { renderFilePicker(); $("filePicker").classList.add("open"); }
+function closeFilePicker() { $("filePicker").classList.remove("open"); }
+
+function renderFilePicker() {
+  const q = pickerQuery.trim().toLowerCase();
+  const tree = {};
+  const catOrd = {}, subOrd = {};
+  let shown = 0;
+  const LIMIT = 300;
+  for (const f of allFilesProgress) {
+    const i = getFileInfo(f.file);
+    if (q && !(f.file.toLowerCase().includes(q) || i.description.toLowerCase().includes(q) ||
+               i.category.toLowerCase().includes(q) || i.subcategory.toLowerCase().includes(q))) continue;
+    if (q && shown >= LIMIT) continue;
+    shown++;
+    ((tree[i.category] ||= {})[i.subcategory] ||= []).push(f.file);
+    catOrd[i.category] = Math.min(catOrd[i.category] ?? 1e9, i.catOrder);
+    subOrd[i.category + "\u0000" + i.subcategory] = i.subOrder;
+  }
+  const cats = Object.keys(tree).sort((a, b) => (catOrd[a] - catOrd[b]) || a.localeCompare(b));
+  let html = fileFilter ? `<button class="pk-clear" data-act="clear">Quitar filtro (${escapeHtml(fileFilter.label)})</button>` : "";
+  if (!cats.length) html += `<div class="pk-empty">Sin resultados</div>`;
+  for (const cat of cats) {
+    const subs = Object.keys(tree[cat]).sort((a, b) =>
+      ((subOrd[cat + "\u0000" + a] ?? 0) - (subOrd[cat + "\u0000" + b] ?? 0)) || a.localeCompare(b));
+    const n = subs.reduce((s, k) => s + tree[cat][k].length, 0);
+    const open = q || (fileFilter && fileFilter.label.includes(cat)) ? "open" : "";
+    html += `<details ${open}><summary><span>${escapeHtml(cat)}</span><span class="pk-count">${n}</span>
+      <button class="pk-all" data-act="group" data-cat="${escapeHtml(cat)}" data-sub="*">Todo</button></summary>`;
+    for (const sub of subs) {
+      const files = tree[cat][sub].slice().sort((a, b) => a.localeCompare(b));
+      const wrap = sub !== "";
+      if (wrap) html += `<div class="pk-sub"><div class="pk-sub-title">${escapeHtml(sub)} <span class="pk-count">${files.length}</span>
+        <button class="pk-all" data-act="group" data-cat="${escapeHtml(cat)}" data-sub="${escapeHtml(sub)}">Todo</button></div>`;
+      for (const file of files) {
+        const d = getFileInfo(file).description;
+        html += `<div class="pk-file ${fileFilter && fileFilter.single === file ? "current" : ""}" data-act="file" data-file="${escapeHtml(file)}">${escapeHtml(file)}${d ? `<small>${escapeHtml(d)}</small>` : ""}</div>`;
+      }
+      if (wrap) html += `</div>`;
+    }
+    html += `</details>`;
+  }
+  $("filePicker").innerHTML = html;
+}
+
+$("filePicker").addEventListener("click", (e) => {
+  const t = e.target.closest("[data-act]");
+  if (!t) return;
+  e.preventDefault(); e.stopPropagation();
+  const act = t.dataset.act;
+  if (act === "file") setFileFilter(t.dataset.file);
+  else if (act === "group") setFileGroup(t.dataset.cat, t.dataset.sub);
+  else if (act === "clear") { if (confirmLeave()) { clearFileFilter(); if (currentMode === "editor") switchView("editor", true); } }
+});
+$("fileInput").addEventListener("focus", (e) => { e.target.select(); pickerQuery = ""; openFilePicker(); });
+$("fileInput").addEventListener("input", (e) => { pickerQuery = e.target.value; openFilePicker(); });
+$("fileInput").addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { closeFilePicker(); e.target.blur(); }
+  if (e.key === "Enter") {
+    const v = e.target.value.trim();
+    if (!v) { if (confirmLeave()) { clearFileFilter(); if (currentMode === "editor") switchView("editor", true); } }
+    else if (allFilesProgress.some(f => f.file === v)) setFileFilter(v);
+  }
+});
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".file-picker-wrap")) closeFilePicker();
+});
+
+// ═══════════════════ DASHBOARD ═══════════════════
+
+$("sortDashboardSelect").addEventListener("change", (e) => {
+  currentSortMode = e.target.value;
+  currentPage = 0;
+  renderDashboardPage();
+});
+
+function groupStats(files) {
+  let total = 0, done = 0;
+  files.forEach(f => { total += f.entry_count || 0; done += f.translated_count || 0; });
+  return { total, pct: total ? (done / total) * 100 : 0 };
+}
+
+function dashboardItems() {
+  const items = [];
+  if (dashCat === null) {
+    const cats = {};
+    allFilesProgress.forEach(f => (cats[getFileInfo(f.file).category] ||= []).push(f));
+    for (const [cat, files] of Object.entries(cats)) {
+      const s = groupStats(files);
+      const subs = new Set(files.map(f => getFileInfo(f.file).subcategory).filter(Boolean));
+      items.push({ kind: "group", title: cat, order: Math.min(...files.map(f => getFileInfo(f.file).catOrder)),
+                   sub: `${files.length} archivos` + (subs.size ? ` · ${subs.size} subcategorías` : ""),
+                   total: s.total, pct: s.pct, onClick: () => { dashCat = cat; dashSub = null; currentPage = 0; renderDashboardPage(); } });
+    }
+  } else {
+    const inCat = allFilesProgress.filter(f => getFileInfo(f.file).category === dashCat);
+    const hasSubs = inCat.some(f => getFileInfo(f.file).subcategory);
+    if (hasSubs && dashSub === null) {
+      const subs = {};
+      inCat.forEach(f => (subs[getFileInfo(f.file).subcategory] ||= []).push(f));
+      for (const [sub, files] of Object.entries(subs)) {
+        const s = groupStats(files);
+        items.push({ kind: "group", title: sub || "Sin subcategoría", order: getFileInfo(files[0].file).subOrder,
+                     sub: `${files.length} archivos`,
+                     total: s.total, pct: s.pct, onClick: () => { dashSub = sub; currentPage = 0; renderDashboardPage(); } });
+      }
+    } else {
+      inCat.filter(f => dashSub === null || dashSub === "*" || getFileInfo(f.file).subcategory === dashSub).forEach(f => {
+        items.push({ kind: "file", order: 0, title: f.file, desc: getFileInfo(f.file).description, sub: "",
+                     total: f.entry_count || 0, pct: f.progress_pct || 0, onClick: () => setFileFilter(f.file) });
+      });
+    }
+  }
+  items.sort((a, b) => {
+    switch (currentSortMode) {
+      case "name_desc": return b.title.localeCompare(a.title);
+      case "pct_desc": return b.pct - a.pct;
+      case "pct_asc": return a.pct - b.pct;
+      case "catalog": return ((a.order ?? 0) - (b.order ?? 0)) || a.title.localeCompare(b.title);
+      default: return a.title.localeCompare(b.title);
+    }
+  });
+  return items;
+}
+
+function renderBreadcrumb() {
+  const bc = $("dashBreadcrumb");
+  const link = (label, key) => `<button type="button" class="crumb" data-bc="${key}">${escapeHtml(label)}</button>`;
+  const here = (label) => `<span class="crumb current">${escapeHtml(label)}</span>`;
+  const parts = [dashCat === null ? here("Inicio") : link("Inicio", "root")];
+  if (dashCat !== null) {
+    parts.push(dashSub === null ? here(dashCat) : link(dashCat, "cat"));
+    if (dashSub !== null && dashSub !== "*") parts.push(here(dashSub || "Sin subcategoría"));
+  }
+  bc.innerHTML = parts.join('<span class="crumb-sep">›</span>');
+  $("dashViewEntriesBtn").style.display = dashCat !== null ? "inline-block" : "none";
+}
+$("dashBreadcrumb").addEventListener("click", (e) => {
+  const a = e.target.closest("[data-bc]");
+  if (!a) return;
+  if (a.dataset.bc === "root") { dashCat = null; dashSub = null; }
+  else { dashSub = null; }
+  currentPage = 0;
+  renderDashboardPage();
+});
+$("dashViewEntriesBtn").addEventListener("click", () => {
+  if (dashCat !== null) setFileGroup(dashCat, dashSub === null ? "*" : dashSub);
+});
+
 async function loadDashboard() {
-  document.getElementById("loadingMsg").style.display = "block";
-  document.getElementById("dashboardGrid").innerHTML = "";
-
-  const { data, error } = await supabase_cli
-    .from("file_list")
-    .select("file, entry_count, translated_count, progress_pct");
-
-  document.getElementById("loadingMsg").style.display = "none";
-  if (error) { console.error(error); return; }
-
-  allFilesProgress = data || [];
-  totalCount = allFilesProgress.length;
-  sortAndRenderDashboard();
+  $("loadingMsg").style.display = "block";
+  $("dashboardGrid").innerHTML = "";
+  try {
+    allFilesProgress = await fetchFileList();
+  } catch (error) {
+    console.error(error);
+    $("loadingMsg").style.display = "none";
+    return;
+  }
+  $("loadingMsg").style.display = "none";
+  currentPage = 0;
+  renderDashboardPage();
 }
 
 function renderDashboardPage() {
-  const grid = document.getElementById("dashboardGrid");
+  renderBreadcrumb();
+  const grid = $("dashboardGrid");
   grid.innerHTML = "";
 
+  const items = dashboardItems();
+  dashTotal = items.length;
   const start = currentPage * DASHBOARD_PAGE_SIZE;
-  const pageFiles = allFilesProgress.slice(start, start + DASHBOARD_PAGE_SIZE);
 
-  pageFiles.forEach(f => {
-    const total = f.entry_count || 0;
-    const pct = Math.round(f.progress_pct || 0);
-
-    let colorClass = "range-yellow";
-    let fillClass = "fill-yellow";
+  items.slice(start, start + DASHBOARD_PAGE_SIZE).forEach(it => {
+    const pct = Math.round(it.pct);
+    let colorClass = "range-yellow", fillClass = "fill-yellow";
     if (pct < 40) { colorClass = "range-red"; fillClass = "fill-red"; }
     else if (pct >= 80) { colorClass = "range-green"; fillClass = "fill-green"; }
 
     const card = document.createElement("div");
-    card.className = `file-card ${colorClass}`;
+    card.className = `file-card ${colorClass} ${it.kind === "group" ? "group" : ""}`;
     card.innerHTML = `
       <div class="file-card-info">
-        <div class="file-card-title">${escapeHtml(f.file)}</div>
-        <div class="file-card-count">${total} entradas</div>
+        <div class="file-card-title">${escapeHtml(it.title)}</div>
+        ${it.desc ? `<div class="file-card-desc">${escapeHtml(it.desc)}</div>` : ""}
+        <div class="file-card-count">${it.total} entradas${it.sub ? " · " + escapeHtml(it.sub) : ""}</div>
       </div>
       <div class="file-card-progress">
         <div class="progress-pct">${pct}%</div>
-        <div class="progress-bar-bg">
-          <div class="progress-bar-fill ${fillClass}" style="width: ${pct}%;"></div>
-        </div>
-      </div>
-    `;
-
-    card.addEventListener("click", () => {
-      document.getElementById("fileInput").value = f.file;
-      switchView("editor");
-    });
-
+        <div class="progress-bar-bg"><div class="progress-bar-fill ${fillClass}" style="width: ${pct}%;"></div></div>
+      </div>`;
+    card.addEventListener("click", it.onClick);
     grid.appendChild(card);
   });
 
-  // Update pager to show current page
   renderPager();
 }
 
-// ═══════════════════ EDICIÓN Y GUARDADO ═══════════════════
+// ═══════════════════ VISTAS ═══════════════════
 
-function switchView(mode) {
+function switchView(mode, skipConfirm) {
+  if (!skipConfirm && !confirmLeave()) return;
   currentMode = mode;
   currentPage = 0;
 
   if (mode === "dashboard") {
-    document.getElementById("dashboardView").style.display = "block";
-    document.getElementById("editorView").style.display = "none";
-    document.getElementById("batchSaveBtn").style.display = "none";
-    document.getElementById("fileInput").value = "";
+    $("dashboardView").style.display = "block";
+    $("editorView").style.display = "none";
+    $("batchSaveBtn").style.visibility = "hidden";
+    clearFileFilter();
     window.history.pushState({}, "", window.location.pathname);
     loadDashboard();
   } else {
-    document.getElementById("dashboardView").style.display = "none";
-    document.getElementById("editorView").style.display = "block";
-    document.getElementById("batchSaveBtn").style.display = "inline-block";
+    $("dashboardView").style.display = "none";
+    $("editorView").style.display = "block";
+    $("batchSaveBtn").style.visibility = "visible";
 
-    const currentFile = document.getElementById("fileInput").value.trim();
-    document.getElementById("currentEditorFileLabel").textContent = currentFile ? `Archivo: ${currentFile}` : "Todas las coincidencias";
+    let label = "Todas las coincidencias";
+    if (fileFilter && fileFilter.single) label = `Archivo: ${fileFilter.single}` + (fileFilter.desc ? ` — ${fileFilter.desc}` : "");
+    else if (fileFilter) label = `${fileFilter.label} (${fileFilter.files.length} archivos)`;
+    $("currentEditorFileLabel").textContent = label;
 
     loadEditorPage();
   }
 }
 
-// Helper function to securely replace text in entries using the Supabase function
-async function replaceTextInEntries(p_find, p_replace, p_file = null) {
-  if (!p_find) return 0;
+// ═══════════════════ EDICIÓN Y GUARDADO ═══════════════════
 
-  document.getElementById("loadingMsg").style.display = "block";
+function getFilters() {
+  return {
+    search: $("search").value.trim(),
+    lang: $("langSelect").value,
+    files: fileFilter ? fileFilter.files : null,
+    matchType: $("advMatchType").value,
+    rule: $("ruleSelect").value,
+    statuses: statusParam()
+  };
+}
 
-  try {
-    // Use the secure batch_replace_text function from Supabase
-    const { data, error } = await supabase_cli.rpc('batch_replace_text', {
-      p_find: p_find,
-      p_replace: p_replace,
-      p_file: p_file,
-      p_limit: 200
-    });
-
-    if (error) throw error;
-
-    const count = data;
-    document.getElementById("loadingMsg").style.display = "none";
-    return count;
-  } catch (err) {
-    document.getElementById("loadingMsg").style.display = "none";
-    throw err;
-  }
+function v2Error(prefix, error) {
+  const missing = /v2|function|schema cache|Could not find/i.test(error.message || "");
+  return prefix + error.message + (missing ? "\n\n¿Ya ejecutaste 009_search_v2.sql en Supabase?" : "");
 }
 
 async function loadEditorPage() {
-  document.getElementById("loadingMsg").style.display = "block";
-  document.getElementById("tbody").innerHTML = "";
+  $("loadingMsg").style.display = "block";
+  $("tbody").innerHTML = "";
 
-  const fileVal = document.getElementById("fileInput").value.trim() || null;
-  const statusVal = document.getElementById("statusSelect").value || null;
-  const searchVal = document.getElementById("search").value.trim();
-  const matchType = document.getElementById("advMatchType").value;
-
-  const filtersKey = JSON.stringify([searchVal, fileVal, statusVal, matchType]);
+  const f = getFilters();
+  const filtersKey = JSON.stringify(f);
   const filtersChanged = filtersKey !== lastCountFiltersKey;
 
-  const pagePromise = supabase_cli.rpc("search_entries_page", {
-    p_search: searchVal,
-    p_file: fileVal,
-    p_status: statusVal,
-    p_match_type: matchType,
-    p_limit: EDITOR_PAGE_SIZE,
-    p_offset: currentPage * EDITOR_PAGE_SIZE
-  });
+  const baseParams = {
+    p_search: f.search, p_lang: f.lang, p_files: f.files, p_statuses: f.statuses,
+    p_match_type: f.matchType, p_rule: f.rule,
+    p_invalid_re: INVALID_CHARS_REGEX.source, p_max_line: MAX_LINE_CHARS
+  };
 
-  // El conteo total solo se vuelve a pedir cuando cambian los filtros/búsqueda,
-  // no en cada cambio de página — evita recalcularlo de más en cada click.
+  const pagePromise = supabase_cli.rpc("search_entries_v2", {
+    ...baseParams, p_limit: EDITOR_PAGE_SIZE, p_offset: currentPage * EDITOR_PAGE_SIZE
+  });
+  // El total solo se recalcula cuando cambian los filtros, no al cambiar de página.
   const countPromise = filtersChanged
-    ? supabase_cli.rpc("search_entries_count", {
-        p_search: searchVal,
-        p_file: fileVal,
-        p_status: statusVal,
-        p_match_type: matchType
-      })
+    ? supabase_cli.rpc("search_entries_v2_count", { ...baseParams, p_cap: 20000 })
     : Promise.resolve(null);
 
   const [{ data, error }, countResult] = await Promise.all([pagePromise, countPromise]);
+  $("loadingMsg").style.display = "none";
 
-  document.getElementById("loadingMsg").style.display = "none";
-
-  if (error) { alert("Error al buscar: " + error.message); return; }
-
+  if (error) { alert(v2Error("Error al buscar: ", error)); return; }
   loadedRowsData = data || [];
 
   if (filtersChanged) {
     if (countResult && countResult.error) {
-      alert("Error al contar resultados: " + countResult.error.message);
+      alert(v2Error("Error al contar resultados: ", countResult.error));
     } else {
-      totalCount = (countResult && countResult.data) || 0;
+      editorTotal = (countResult && countResult.data) || 0;
+      editorTotalCapped = editorTotal >= 20000;
       lastCountFiltersKey = filtersKey;
     }
   }
 
+  $("resultInfo").textContent = `${editorTotalCapped ? "20000+" : editorTotal} resultados`;
   renderRows(loadedRowsData);
   renderPager();
 }
 
-function renderRows(rows) {
-  const tbody = document.getElementById("tbody");
-  tbody.innerHTML = "";
+function lineStatsHtml(text, checkInvalid) {
+  const lines = (text || "").replace(/\r/g, "").split("\n");
+  const invalid = checkInvalid ? findInvalidChars(text) : [];
+  let html = invalid.length ? `<span class="invalid-alert">Caracteres no habilitados: ${escapeHtml([...new Set(invalid)].join(" "))}</span> ` : "";
+  lines.forEach((line, i) => {
+    html += `<span class="${line.length > MAX_LINE_CHARS ? "over" : ""}">L${i + 1}: ${line.length}/${MAX_LINE_CHARS}</span> `;
+  });
+  return html;
+}
 
-  document.getElementById("selectAllCheckbox").checked = false;
-  updateBatchSaveButton();
+function renderLineStats(container, textarea) {
+  textarea.classList.toggle("has-invalid-chars", hasInvalidChars(textarea.value));
+  container.innerHTML = lineStatsHtml(textarea.value, true);
+}
+
+async function copyText(text, btn) {
+  try {
+    await navigator.clipboard.writeText(text || "");
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text || "";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (_) {}
+    ta.remove();
+  }
+  const old = btn.textContent;
+  btn.textContent = "Copiado";
+  setTimeout(() => { btn.textContent = old; }, 1200);
+}
+
+function renderRows(rows) {
+  const tbody = $("tbody");
+  tbody.innerHTML = "";
+  $("selectAllCheckbox").checked = false;
 
   rows.forEach((row, index) => {
+    const info = getFileInfo(row.file);
     const tr = document.createElement("tr");
     tr.innerHTML = `
       <td style="text-align:center;"><input type="checkbox" class="row-checkbox" data-index="${index}" /></td>
-      <td><strong>${row.entry_id}</strong><br><small class="file-link" onclick="document.getElementById('fileInput').value = '${escapeHtml(row.file).replace(/'/g, "\\'")}'; switchView('editor');">${escapeHtml(row.file)}</small></td>
-      <td class="ref">${escapeHtml(row.ja)}</td>
-      <td class="ref">${escapeHtml(row.en)}</td>
+      <td><strong>${escapeHtml(String(row.entry_id))}</strong><br><small class="file-link">${escapeHtml(row.file)}</small>
+        ${info.description ? `<div class="file-desc">${escapeHtml(info.description)}</div>` : ""}</td>
+      <td class="ref"><div>${escapeHtml(row.ja)}</div><div class="line-stats ja-stats"></div><button class="copy-btn" data-src="ja" type="button">Copiar</button></td>
+      <td class="ref"><div>${escapeHtml(row.en)}</div><div class="line-stats en-stats"></div><button class="copy-btn" data-src="en" type="button">Copiar</button></td>
       <td class="es-cell">
-        <textarea class="es-input" data-index="${index}">${escapeHtml(row.es || "")}</textarea>
+        <textarea class="es-input" spellcheck="true" lang="es" data-index="${index}">${escapeHtml(row.es || "")}</textarea>
         <div class="line-stats"></div>
       </td>
       <td>
-        <span class="status-badge ${row.status}">${row.status}</span><br>
-        <button class="action-btn-link history-btn" data-id="${row.id}">📜 Ver historial</button>
-      </td>
-    `;
+        <span class="status-badge ${escapeHtml(row.status)}">${escapeHtml(row.status)}</span><br>
+        <button class="action-btn-link history-btn" type="button">Ver historial</button>
+      </td>`;
+
+    tr.querySelector(".ja-stats").innerHTML = lineStatsHtml(row.ja, false);
+    tr.querySelector(".en-stats").innerHTML = lineStatsHtml(row.en, false);
+    tr.querySelectorAll(".copy-btn").forEach(b =>
+      b.addEventListener("click", () => copyText(row[b.dataset.src], b)));
+    tr.querySelector(".file-link").addEventListener("click", () => setFileFilter(row.file));
 
     const checkbox = tr.querySelector(".row-checkbox");
     checkbox.addEventListener("change", updateBatchSaveButton);
 
     const textarea = tr.querySelector(".es-input");
-    const statsDiv = tr.querySelector(".line-stats");
-    // Auto-check checkbox when user starts typing (easy editing feature)
+    const statsDiv = tr.querySelector(".es-cell .line-stats");
     textarea.addEventListener("input", () => {
       renderLineStats(statsDiv, textarea);
       checkbox.checked = true;
@@ -964,252 +1393,230 @@ function renderRows(rows) {
     });
     renderLineStats(statsDiv, textarea);
 
-    const histBtn = tr.querySelector(".history-btn");
-    histBtn.addEventListener("click", () => openHistoryModal(row.file, row.entry_id));
-
+    tr.querySelector(".history-btn").addEventListener("click", () => openHistoryModal(row.file, row.entry_id));
     tbody.appendChild(tr);
   });
+
+  updateBatchSaveButton();
 }
 
 function updateBatchSaveButton() {
-  const selectedCheckboxes = document.querySelectorAll(".row-checkbox:checked");
-  const batchBtn = document.getElementById("batchSaveBtn");
-  const count = selectedCheckboxes.length;
+  const selected = document.querySelectorAll(".row-checkbox:checked");
+  const batchBtn = $("batchSaveBtn");
+  let invalidCount = 0;
+  selected.forEach(cb => {
+    const ta = cb.closest("tr").querySelector(".es-input");
+    if (ta && hasInvalidChars(ta.value)) invalidCount++;
+  });
 
-  batchBtn.textContent = `Guardar seleccionados (${count})`;
-  batchBtn.disabled = count === 0;
+  batchBtn.textContent = `Guardar seleccionados (${selected.length})` + (invalidCount ? ` · ${invalidCount} bloqueadas` : "");
+  batchBtn.disabled = selected.length === 0 || invalidCount > 0;
+  batchBtn.title = invalidCount ? `${invalidCount} texto(s) con caracteres no habilitados: corrígelos para poder guardar` : "";
 
   document.querySelectorAll("#tbody tr").forEach(tr => {
     const cb = tr.querySelector(".row-checkbox");
-    if (cb && cb.checked) {
-      tr.classList.add("selected-row");
-    } else {
-      tr.classList.remove("selected-row");
-    }
+    tr.classList.toggle("selected-row", !!(cb && cb.checked));
   });
 }
 
-// Batch save with timeout protection
-document.getElementById("batchSaveBtn").addEventListener("click", async () => {
-  const selectedCheckboxes = document.querySelectorAll(".row-checkbox:checked");
-  if (selectedCheckboxes.length === 0) return;
+$("batchSaveBtn").addEventListener("click", async () => {
+  const selected = [...document.querySelectorAll(".row-checkbox:checked")];
+  if (selected.length === 0) return;
 
-  document.getElementById("loadingMsg").style.display = "block";
+  // Validación previa: si algo tiene caracteres no habilitados no se guarda NADA.
+  const bad = selected.filter(cb => hasInvalidChars(cb.closest("tr").querySelector(".es-input").value));
+  if (bad.length) {
+    alert(`No se guardó nada: ${bad.length} texto(s) contienen caracteres no habilitados (marcados en rojo).`);
+    return;
+  }
 
+  $("loadingMsg").style.display = "block";
   try {
-    // Get current user's identifier for updated_by field
     const updatedBy = currentProfile ? currentProfile.display_name : null;
     const isSuggester = currentProfile && currentProfile.role === "suggester";
     let proposalsSent = 0;
-    let entriesSaved = 0;
 
-    // Process each selected row individually with timeout protection
-    for (const cb of selectedCheckboxes) {
-      const idx = parseInt(cb.getAttribute("data-index"), 10);
-      const row = loadedRowsData[idx];
-      const tr = cb.closest("tr");
-      const newEs = tr.querySelector(".es-input").value;
+    for (const cb of selected) {
+      const row = loadedRowsData[parseInt(cb.getAttribute("data-index"), 10)];
+      const newEs = cb.closest("tr").querySelector(".es-input").value.replace(/\r/g, "");
 
-      // Create a promise that rejects after 15 seconds
-      const timeoutPromise = new Promise((_, reject) => {
-        setTimeout(() => reject(new Error('Operación timeout (15s)')), 15000);
-      });
+      let timer;
+      const timeoutPromise = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("Operación timeout (15s)")), 15000); });
 
       try {
         if (isSuggester) {
-          // Un suggester no puede escribir directo en entries (bloqueado por RLS).
-          // Su cambio se manda como propuesta pendiente de revisión.
-          const resultPromise = supabase_cli
-            .from("translation_proposals")
-            .insert({
-              entry_ref_id: row.id,
-              proposed_es: newEs,
-              proposed_by: currentProfile.id
-            })
-            .select("id");
-
+          // Un suggester no puede escribir en entries (RLS): manda propuesta pendiente de revisión.
           const { data: inserted, error } = await Promise.race([
-            resultPromise,
+            supabase_cli.from("translation_proposals")
+              .insert({ entry_ref_id: row.id, proposed_es: newEs, proposed_by: currentProfile.id })
+              .select("id"),
             timeoutPromise
           ]);
-
           if (error) throw error;
-          if (!inserted || inserted.length === 0) {
-            throw new Error("No se pudo enviar la propuesta (posible restricción de permisos para tu rol).");
-          }
+          if (!inserted || inserted.length === 0) throw new Error("No se pudo enviar la propuesta (posible restricción de permisos).");
           proposalsSent++;
         } else {
-          // Race the update operation against the timeout
-          const resultPromise = supabase_cli
-            .from("entries")
-            .update({
-              es: newEs,
-              status: "traducido",
-              updated_by: updatedBy,
-              updated_at: new Date().toISOString()
-            })
-            .eq("id", row.id)
-            .select("id");
-
           const { data: updatedRows, error } = await Promise.race([
-            resultPromise,
+            supabase_cli.from("entries")
+              .update({ es: newEs, status: "traducido", updated_by: updatedBy, updated_at: new Date().toISOString() })
+              .eq("id", row.id)
+              .select("id"),
             timeoutPromise
           ]);
-
           if (error) throw error;
-          if (!updatedRows || updatedRows.length === 0) {
-            // Supabase/RLS puede bloquear el UPDATE sin devolver error (0 filas afectadas).
-            // Sin este chequeo, esto se reportaría como "guardado" sin haber guardado nada.
-            throw new Error("No se guardó ningún cambio (posible restricción de permisos para tu rol).");
-          }
-          entriesSaved++;
+          if (!updatedRows || updatedRows.length === 0) throw new Error("No se guardó ningún cambio (posible restricción de permisos).");
         }
       } catch (err) {
-        if (err.message === 'Operación timeout (15s)') {
-          throw err;
-        }
-        // Wrap any other errors to provide context
+        if (err.message === "Operación timeout (15s)") throw err;
         throw new Error(`Error al guardar entrada ${row.entry_id}: ${err.message}`);
+      } finally {
+        clearTimeout(timer);
       }
     }
 
-    if (isSuggester) {
-      alert(`${proposalsSent} propuesta(s) enviada(s) para revisión.`);
-    }
-
+    if (isSuggester) alert(`${proposalsSent} propuesta(s) enviada(s) para revisión.`);
+    lastCountFiltersKey = null;
     await loadEditorPage();
   } catch (err) {
     alert("Error al guardar: " + err.message);
   } finally {
-    document.getElementById("loadingMsg").style.display = "none";
+    $("loadingMsg").style.display = "none";
   }
+});
+
+$("selectAllCheckbox").addEventListener("change", (e) => {
+  document.querySelectorAll(".row-checkbox").forEach(cb => cb.checked = e.target.checked);
+  updateBatchSaveButton();
 });
 
 // ═══════════════════ FIND & REPLACE MASIVO ═══════════════════
 
-// Helper function to preview replace using the secure function
-async function previewReplace(p_find, p_replace, p_file = null) {
-  if (!p_find) return [];
+let frRows = [];            // [{id, file, entry_id, es, new_es, invalid}]
+let frSelected = new Set();
+let frFind = "", frReplace = "";
 
-  try {
-    // Get current filter values from advanced search
-    const searchVal = document.getElementById("search").value.trim();
-    const statusVal = document.getElementById("statusSelect").value || null;
-    const matchType = document.getElementById("advMatchType").value;
-
-    const { data, error } = await supabase_cli.rpc('preview_batch_replace', {
-      p_find: p_find,
-      p_replace: p_replace,
-      p_file: p_file,
-      p_search: searchVal,
-      p_status: statusVal,
-      p_match_type: matchType,
-      p_limit: 100, // Preview more rows
-      p_offset: 0
-    });
-
-    if (error) throw error;
-    return data;
-  } catch (err) {
-    throw err;
+function highlightMatches(text, find) {
+  const t = text || "", lt = t.toLowerCase(), lf = find.toLowerCase();
+  if (!lf) return escapeHtml(t);
+  let out = "", i = 0;
+  for (;;) {
+    const j = lt.indexOf(lf, i);
+    if (j < 0) { out += escapeHtml(t.slice(i)); break; }
+    out += escapeHtml(t.slice(i, j)) + "<mark>" + escapeHtml(t.slice(j, j + find.length)) + "</mark>";
+    i = j + find.length;
   }
+  return out;
 }
 
-document.getElementById("frPreviewBtn").addEventListener("click", async () => {
-  const findStr = document.getElementById("frFindText").value.trim();
-  const replaceStr = document.getElementById("frReplaceText").value;
+function updateFrCount() {
+  const valid = frRows.filter(r => !r.invalid).length;
+  $("frSelCount").textContent = `${frSelected.size} de ${frRows.length} seleccionadas` + (valid < frRows.length ? ` (${frRows.length - valid} bloqueadas por caracteres no habilitados)` : "");
+  $("confirmFrBtn").disabled = frSelected.size === 0;
+  $("frSelectAll").checked = valid > 0 && frSelected.size === valid;
+}
 
-  if (!findStr) {
-    alert("Ingresa un texto para buscar.");
+$("frPreviewBtn").addEventListener("click", async () => {
+  if (!confirmLeave()) return;
+  const find = $("search").value;
+  const replace = $("replaceInput").value;
+  if (!find.trim()) { alert("Escribe en el buscador el texto a reemplazar."); return; }
+  if (hasInvalidChars(replace)) {
+    alert("El texto de reemplazo contiene caracteres no habilitados: " + [...new Set(findInvalidChars(replace))].join(" "));
     return;
   }
+  const files = fileFilter ? fileFilter.files : null;
 
-  const fileVal = document.getElementById("fileInput").value.trim() || null;
-
-  document.getElementById("loadingMsg").style.display = "block";
-
+  $("loadingMsg").style.display = "block";
   try {
-    // Use the secure preview function
-    const previewData = await previewReplace(findStr, replaceStr, fileVal);
-
-    const tbody = document.getElementById("frPreviewTbody");
-    tbody.innerHTML = "";
-
-    document.getElementById("frMatchCountMsg").textContent = `Se encontraron ${previewData.length} coincidencias (mostrando primeras 100).`;
-
-    previewData.forEach(item => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td><strong>${item.entry_id}</strong></td>
-        <td style="color:var(--text-muted);">${escapeHtml(item.es || "")}</td>
-        <td style="color:var(--ok); font-weight:600;">${escapeHtml(item.new_es || "")}</td>
-      `;
-      tbody.appendChild(tr);
-    });
-
-    document.getElementById("frModalOverlay").classList.add("open");
-  } catch (err) {
-    alert("Error al previsualizar: " + err.message);
-  } finally {
-    document.getElementById("loadingMsg").style.display = "none";
-  }
-});
-
-document.getElementById("closeFrModal").addEventListener("click", () => {
-  document.getElementById("frModalOverlay").classList.remove("open");
-});
-document.getElementById("cancelFrBtn").addEventListener("click", () => {
-  document.getElementById("frModalOverlay").classList.remove("open");
-});
-
-document.getElementById("confirmFrBtn").addEventListener("click", async () => {
-  const findStr = document.getElementById("frFindText").value.trim();
-  const replaceStr = document.getElementById("frReplaceText").value;
-
-  if (!findStr) {
-    alert("Ingresa un texto para buscar.");
-    return;
-  }
-
-  // Get current filter values from advanced search
-  const searchVal = document.getElementById("search").value.trim();
-  const statusVal = document.getElementById("statusSelect").value || null;
-  const matchType = document.getElementById("advMatchType").value;
-
-  const fileVal = document.getElementById("fileInput").value.trim() || null;
-
-  document.getElementById("loadingMsg").style.display = "block";
-
-  try {
-    // Use the secure batch replace function repeatedly until no more matches
-    let totalReplaced = 0;
-
-    while (true) {
-      const { data: count, error } = await supabase_cli.rpc('batch_replace_text', {
-        p_find: findStr,
-        p_replace: replaceStr,
-        p_file: fileVal,
-        p_search: searchVal,
-        p_status: statusVal,
-        p_match_type: matchType,
-        p_limit: 200
+    const all = [];
+    let after = 0, truncated = false;
+    for (;;) {
+      $("loadingMsg").textContent = `Buscando coincidencias... ${all.length}`;
+      const { data, error } = await supabase_cli.rpc("replace_candidates_v2", {
+        p_find: find, p_replace: replace, p_files: files, p_statuses: statusParam(), p_after_id: after, p_limit: 1000
       });
-
       if (error) throw error;
-
-      if (count === 0) break; // No more matches
-
-      totalReplaced += count;
+      if (!data || !data.length) break;
+      all.push(...data);
+      after = data[data.length - 1].id;
+      if (data.length < 1000) break;
+      if (all.length >= MAX_REPLACE_ROWS) { truncated = true; break; }
     }
 
-    document.getElementById("frModalOverlay").classList.remove("open");
-    await loadEditorPage(); // Refresh the data
+    frFind = find; frReplace = replace;
+    frRows = all
+      .map(r => ({ ...r, base: r.es ? r.es : (r.en || ""), fromEn: !r.es }))
+      .filter(r => r.new_es !== r.base)
+      .map(r => ({ ...r, invalid: hasInvalidChars(r.new_es), long: (r.new_es || "").split("\n").some(l => l.length > MAX_LINE_CHARS) }));
+    frSelected = new Set(frRows.filter(r => !r.invalid).map(r => r.id));
 
-    alert(`Reemplazo completado: ${totalReplaced} entradas actualizadas.`);
+    $("frMatchCountMsg").textContent =
+      `${frRows.length} coincidencias de "${find}" → "${replace}" ` +
+      (files ? `en ${files.length} archivo(s)` : "en todos los archivos") +
+      `. Busca en ES y, si ES está vacío, usa EN como base. Desmarca las que no quieras cambiar.` +
+      (truncated ? ` Se muestran las primeras ${MAX_REPLACE_ROWS}; repite el reemplazo para el resto.` : "");
+
+    $("frPreviewTbody").innerHTML = frRows.map(r => `
+      <tr class="${r.invalid ? "fr-invalid" : ""}">
+        <td><input type="checkbox" class="fr-cb" data-id="${r.id}" ${r.invalid ? "disabled" : "checked"} /></td>
+        <td><strong>${escapeHtml(String(r.entry_id))}</strong><br><small style="color:var(--text-muted)">${escapeHtml(r.file)}</small></td>
+        <td style="white-space:pre-wrap; color:var(--text-muted);">${highlightMatches(r.base, find)}${r.fromEn ? `<span class="fr-tag">EN</span>` : ""}</td>
+        <td style="white-space:pre-wrap; color:var(--ok); font-weight:600;">${escapeHtml(r.new_es || "")}${r.invalid ? `<div class="fr-flag">Caracteres no habilitados</div>` : ""}${r.long ? `<div class="fr-note">Hay líneas de más de ${MAX_LINE_CHARS} caracteres</div>` : ""}</td>
+      </tr>`).join("");
+
+    updateFrCount();
+    $("frModalOverlay").classList.add("open");
+  } catch (err) {
+    alert(v2Error("Error al previsualizar: ", err));
+  } finally {
+    $("loadingMsg").style.display = "none";
+    $("loadingMsg").textContent = "Cargando...";
+  }
+});
+
+$("frPreviewTbody").addEventListener("change", (e) => {
+  if (!e.target.classList.contains("fr-cb")) return;
+  const id = Number(e.target.dataset.id);
+  if (e.target.checked) frSelected.add(id); else frSelected.delete(id);
+  updateFrCount();
+});
+$("frSelectAll").addEventListener("change", (e) => {
+  frSelected = e.target.checked ? new Set(frRows.filter(r => !r.invalid).map(r => r.id)) : new Set();
+  document.querySelectorAll(".fr-cb:not(:disabled)").forEach(cb => cb.checked = e.target.checked);
+  updateFrCount();
+});
+
+const closeFr = () => $("frModalOverlay").classList.remove("open");
+$("closeFrModal").addEventListener("click", closeFr);
+$("cancelFrBtn").addEventListener("click", closeFr);
+
+$("confirmFrBtn").addEventListener("click", async () => {
+  const ids = [...frSelected];
+  if (!ids.length) return;
+  if (!confirm(`Se actualizarán ${ids.length} entradas. ¿Continuar?`)) return;
+
+  $("loadingMsg").style.display = "block";
+  let updated = 0, skipped = 0;
+  try {
+    for (let i = 0; i < ids.length; i += 500) {
+      $("loadingMsg").textContent = `Aplicando reemplazo... ${i}/${ids.length}`;
+      const { data, error } = await supabase_cli.rpc("apply_replace_ids_v2", {
+        p_find: frFind, p_replace: frReplace, p_ids: ids.slice(i, i + 500), p_invalid_re: INVALID_CHARS_REGEX.source
+      });
+      if (error) throw new Error(`${error.message} (ya aplicadas: ${updated})`);
+      const r = Array.isArray(data) ? data[0] : data;
+      updated += (r && r.updated) || 0;
+      skipped += (r && r.skipped) || 0;
+    }
+    closeFr();
+    lastCountFiltersKey = null;
+    if (currentMode === "editor") await loadEditorPage();
+    alert(`Reemplazo completado: ${updated} entradas actualizadas` + (skipped ? `, ${skipped} omitidas.` : "."));
   } catch (err) {
     alert("Error al aplicar reemplazo: " + err.message);
   } finally {
-    document.getElementById("loadingMsg").style.display = "none";
+    $("loadingMsg").style.display = "none";
+    $("loadingMsg").textContent = "Cargando...";
   }
 });
 
@@ -1291,7 +1698,7 @@ async function showSuggestionsModal() {
     tbody.innerHTML = suggestions.map(s => `
       <tr>
         <td>${s.id}</td>
-        <td>${s.entries.file} - ${s.entries.entry_id}</td>
+        <td>${escapeHtml(s.entries.file)} - ${escapeHtml(String(s.entries.entry_id))}</td>
         <td>${escapeHtml(s.entries.en || "")}</td>
         <td>${escapeHtml(s.proposed_es || "")}</td>
         <td>
@@ -1452,14 +1859,14 @@ async function showPendingUsersModal() {
     tbody.innerHTML = pendingUsers.map(u => `
       <tr>
         <td>${new Date(u.created_at).toLocaleString()}</td>
-        <td>${u.display_name || u.auth_users.email}</td>
+        <td>${escapeHtml(u.display_name || u.auth_users.email)}</td>
         <td>
           <span class="status-badge pendiente">${u.role}</span>
         </td>
         <td>
           <div style="display: flex; gap: 5px; flex-wrap: wrap;">
-            <button class="make-suggester-btn" data-id="${u.id}" data-name="${u.display_name || u.auth_users.email}">Hacer Sugeridor</button>
-            <button class="make-editor-btn" data-id="${u.id}" data-name="${u.display_name || u.auth_users.email}">Hacer Editor</button>
+            <button class="make-suggester-btn" data-id="${u.id}" data-name="${escapeHtml(u.display_name || u.auth_users.email)}">Hacer Sugeridor</button>
+            <button class="make-editor-btn" data-id="${u.id}" data-name="${escapeHtml(u.display_name || u.auth_users.email)}">Hacer Editor</button>
           </div>
         </td>
       </tr>
@@ -1543,130 +1950,158 @@ document.getElementById("closePendingUsersBtn").addEventListener("click", () => 
 // ═══════════════════ PAGINACIÓN Y EVENTOS ═══════════════════
 
 function renderPager() {
-  const pager = document.getElementById("pager");
+  const pager = $("pager");
   pager.innerHTML = "";
 
-  const pageSize = currentMode === "dashboard" ? DASHBOARD_PAGE_SIZE : EDITOR_PAGE_SIZE;
-  const totalPages = Math.ceil(totalCount / pageSize);
+  const isDash = currentMode === "dashboard";
+  const pageSize = isDash ? DASHBOARD_PAGE_SIZE : EDITOR_PAGE_SIZE;
+  const total = isDash ? dashTotal : editorTotal;
+  const totalPages = Math.ceil(total / pageSize);
   if (totalPages <= 1) return;
 
-  const BLOCK_SIZE = 15; // Number of pages to show in each block
-  const currentBlock = Math.floor(currentPage / BLOCK_SIZE);
-  const startBlock = currentBlock * BLOCK_SIZE;
-  const endBlock = Math.min(startBlock + BLOCK_SIZE, totalPages);
-
-  // Previous page button
-  if (currentPage > 0) {
-    const prevBtn = document.createElement("button");
-    prevBtn.textContent = "« Anterior";
-    prevBtn.addEventListener("click", () => {
-      currentPage = Math.max(0, currentPage - 1);
-      if (currentMode === "dashboard") renderDashboardPage();
-      else loadEditorPage();
+  const mkBtn = (label, page, opts = {}) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = label;
+    if (opts.current) b.className = "current-page";
+    if (opts.disabled) b.disabled = true;
+    else b.addEventListener("click", () => goToPage(page));
+    return b;
+  };
+  const mkJump = () => {
+    const inp = document.createElement("input");
+    inp.type = "number"; inp.min = 1; inp.max = totalPages;
+    inp.className = "page-jump"; inp.placeholder = "…"; inp.title = `Ir a la página (1-${totalPages})`;
+    inp.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      const n = parseInt(inp.value, 10);
+      if (!isNaN(n)) goToPage(Math.min(totalPages, Math.max(1, n)) - 1);
     });
-    pager.appendChild(prevBtn);
+    return inp;
+  };
+
+  pager.appendChild(mkBtn("« Anterior", currentPage - 1, { disabled: currentPage === 0 }));
+
+  if (totalPages <= 10) {
+    for (let i = 0; i < totalPages; i++) pager.appendChild(mkBtn(String(i + 1), i, { current: i === currentPage }));
+  } else {
+    // [1][2] … [ventana alrededor de la actual] … [última]; cada "…" es un campo editable
+    const set = new Set([0, 1, totalPages - 1, currentPage - 1, currentPage, currentPage + 1]);
+    const pages = [...set].filter(p => p >= 0 && p < totalPages).sort((a, b) => a - b);
+    let prev = -1;
+    for (const p of pages) {
+      if (prev !== -1 && p - prev > 1) pager.appendChild(mkJump());
+      pager.appendChild(mkBtn(String(p + 1), p, { current: p === currentPage }));
+      prev = p;
+    }
   }
 
-  // Previous block button
-  if (currentBlock > 0) {
-    const prevBlockBtn = document.createElement("button");
-    prevBlockBtn.textContent = "‹ Bloque";
-    prevBlockBtn.addEventListener("click", () => {
-      currentPage = Math.max(0, startBlock - 1);
-      if (currentMode === "dashboard") renderDashboardPage();
-      else loadEditorPage();
-    });
-    pager.appendChild(prevBlockBtn);
-  }
+  pager.appendChild(mkBtn("Siguiente »", currentPage + 1, { disabled: currentPage >= totalPages - 1 }));
 
-  // Page numbers in current block
-  for (let i = startBlock; i < endBlock; i++) {
-    const btn = document.createElement("button");
-    btn.textContent = (i + 1).toString();
-    if (i === currentPage) btn.className = "current-page";
-    btn.addEventListener("click", () => {
-      currentPage = i;
-      if (currentMode === "dashboard") renderDashboardPage();
-      else loadEditorPage();
-    });
-    pager.appendChild(btn);
-  }
-
-  // Next block button
-  if (endBlock < totalPages) {
-    const nextBlockBtn = document.createElement("button");
-    nextBlockBtn.textContent = "Bloque ›";
-    nextBlockBtn.addEventListener("click", () => {
-      currentPage = Math.min(totalPages - 1, endBlock + 1);
-      if (currentMode === "dashboard") renderDashboardPage();
-      else loadEditorPage();
-    });
-    pager.appendChild(nextBlockBtn);
-  }
-
-  // Next page button
-  if (currentPage < totalPages - 1) {
-    const nextBtn = document.createElement("button");
-    nextBtn.textContent = "Siguiente »";
-    nextBtn.addEventListener("click", () => {
-      currentPage = Math.min(totalPages - 1, currentPage + 1);
-      if (currentMode === "dashboard") renderDashboardPage();
-      else loadEditorPage();
-    });
-    pager.appendChild(nextBtn);
-  }
+  const info = document.createElement("span");
+  info.className = "pager-count";
+  info.textContent = `Página ${currentPage + 1} de ${totalPages}`;
+  pager.appendChild(info);
 }
 
-document.getElementById("selectAllCheckbox").addEventListener("change", (e) => {
-  const isChecked = e.target.checked;
-  document.querySelectorAll(".row-checkbox").forEach(cb => cb.checked = isChecked);
-  updateBatchSaveButton();
-});
-
-function renderLineStats(container, textarea) {
-  const text = textarea.value;
-  const lines = text.split("\n");
-  const invalidMatches = text.match(INVALID_CHARS_REGEX);
-
-  textarea.classList.toggle("has-invalid-chars", !!invalidMatches);
-
-  let html = invalidMatches ? `<span class="invalid-alert">⚠️ CARACTERES INVÁLIDOS (${invalidMatches.length})</span> ` : "";
-  lines.forEach((line, i) => {
-    html += `<span class="${line.length > MAX_LINE_CHARS ? "over" : ""}">L${i + 1}: ${line.length}/${MAX_LINE_CHARS}</span> `;
-  });
-  container.innerHTML = html;
+function goToPage(p) {
+  const isDash = currentMode === "dashboard";
+  const totalPages = Math.ceil((isDash ? dashTotal : editorTotal) / (isDash ? DASHBOARD_PAGE_SIZE : EDITOR_PAGE_SIZE));
+  p = Math.min(Math.max(0, p), totalPages - 1);
+  if (p === currentPage) return;
+  if (!confirmLeave()) return;
+  currentPage = p;
+  if (isDash) renderDashboardPage(); else loadEditorPage();
 }
 
 async function loadFileOptions() {
-  const { data } = await supabase_cli.from("file_list").select("file");
-  const datalist = document.getElementById("fileListOptions");
-  datalist.innerHTML = "";
-  (data || []).forEach(row => {
-    const opt = document.createElement("option");
-    opt.value = row.file;
-    datalist.appendChild(opt);
-  });
+  try { allFilesProgress = await fetchFileList(); } catch (e) { console.error(e); }
 }
 
 function executeSearch() {
   switchView("editor");
 }
 
-document.getElementById("searchBtn").addEventListener("click", executeSearch);
-document.getElementById("search").addEventListener("keydown", (e) => { if (e.key === "Enter") executeSearch(); });
-document.getElementById("fileInput").addEventListener("change", () => switchView("editor"));
-document.getElementById("statusSelect").addEventListener("change", () => switchView("editor"));
-document.getElementById("homeBtn").addEventListener("click", () => switchView("dashboard"));
-document.getElementById("backToDashBtn").addEventListener("click", () => switchView("dashboard"));
-document.getElementById("toggleAdvSearch").addEventListener("click", () => document.getElementById("advSearchPanel").classList.toggle("open"));
-document.getElementById("applyAdvSearch").addEventListener("click", () => switchView("editor"));
-document.getElementById("resetAdvSearch").addEventListener("click", () => {
-  document.getElementById("advMatchType").value = "contains";
-  document.getElementById("search").value = "";
+$("searchBtn").addEventListener("click", executeSearch);
+$("search").addEventListener("keydown", (e) => { if (e.key === "Enter") executeSearch(); });
+$("homeBtn").addEventListener("click", () => { dashCat = null; dashSub = null; switchView("dashboard"); });
+$("backToDashBtn").addEventListener("click", () => switchView("dashboard"));
+
+function updateRow2() {
+  $("headerRow2").classList.toggle("hidden", $("advWrap").style.display === "none" && $("replaceWrap").style.display === "none");
+}
+$("toggleAdvSearch").addEventListener("click", () => {
+  const w = $("advWrap");
+  const show = w.style.display === "none";
+  w.style.display = show ? "flex" : "none";
+  $("toggleAdvSearch").classList.toggle("active", show);
+  updateRow2();
+});
+$("toggleReplace").addEventListener("click", () => {
+  const w = $("replaceWrap");
+  const show = w.style.display === "none";
+  w.style.display = show ? "flex" : "none";
+  $("toggleReplace").classList.toggle("active", show);
+  updateRow2();
+  if (show) $("replaceInput").focus();
+});
+$("resetAdvSearch").addEventListener("click", () => {
+  $("advMatchType").value = "contains";
+  $("ruleSelect").value = "";
+  $("langSelect").value = "all";
+  $("search").value = "";
+  statusSel = new Set(ALL_STATUSES);
+  syncStatusUi();
   switchView("editor");
+});
+updateRow2();
+
+// ═══════════════════ FILTRO DE ESTADO ═══════════════════
+function syncStatusUi() {
+  document.querySelectorAll(".sp-cb").forEach(cb => { cb.checked = statusSel.has(cb.value); });
+  $("statusBtn").textContent = "Estado: " + (statusSel.size === ALL_STATUSES.length
+    ? "Todos" : ALL_STATUSES.filter(s => statusSel.has(s)).map(s => STATUS_LABELS[s]).join(" + "));
+}
+function applyStatusChange(next) {
+  if (currentMode === "editor" && !confirmLeave()) { syncStatusUi(); return; }
+  statusSel = next;
+  syncStatusUi();
+  if (currentMode === "editor") switchView("editor", true);
+}
+$("statusBtn").addEventListener("click", (e) => { e.stopPropagation(); $("statusPicker").classList.toggle("open"); });
+$("statusPicker").addEventListener("click", (e) => e.stopPropagation());
+$("statusPicker").addEventListener("change", (e) => {
+  if (!e.target.classList.contains("sp-cb")) return;
+  const next = new Set(statusSel);
+  if (e.target.checked) next.add(e.target.value); else next.delete(e.target.value);
+  if (next.size === 0) { syncStatusUi(); return; }   // al menos un estado marcado
+  applyStatusChange(next);
+});
+$("spAll").addEventListener("click", () => applyStatusChange(new Set(ALL_STATUSES)));
+document.addEventListener("click", () => $("statusPicker").classList.remove("open"));
+syncStatusUi();
+
+// ═══════════════════ TEMA ═══════════════════
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  const moon = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Oscuro';
+  const sun = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Claro';
+  $("themeBtn").innerHTML = t === "dark" ? sun : moon;
+}
+(function initTheme() {
+  let t = null;
+  try { t = localStorage.getItem("theme"); } catch (_) {}
+  if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  applyTheme(t);
+})();
+$("themeBtn").addEventListener("click", () => {
+  const t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(t);
+  try { localStorage.setItem("theme", t); } catch (_) {}
 });
 
 routeAfterAuth();
 </script>
 </body>
+
 </html>

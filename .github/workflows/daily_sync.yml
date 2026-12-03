@@ -67,7 +67,7 @@ jobs:
         run: >
           python scripts/build_clpk.py "${{ vars.ETP_WORK_DIR }}/etp_output/common.zip"
           --output "${{ vars.ETP_WORK_DIR }}/etp_output/espanol.clpk"
-          --author "ArkadelaTierra"
+          --author "Expreso-Terrenal (Normal)"
           --language es
           --download-url "https://github.com/${{ github.repository }}/releases/download/nightly/espanol.clpk"
 
@@ -77,7 +77,7 @@ jobs:
         run: >
           python scripts/build_clpk.py "${{ vars.ETP_WORK_DIR }}/etp_output/common_exp.zip"
           --output "${{ vars.ETP_WORK_DIR }}/etp_output/espanol_exp.clpk"
-          --author "-experimental- ArkadelaTierra"
+          --author "Expreso-Terrenal (Plugins act.)"
           --language es
           --download-url "https://github.com/${{ github.repository }}/releases/download/nightly/espanol_exp.clpk"
           --disable-text-normalization

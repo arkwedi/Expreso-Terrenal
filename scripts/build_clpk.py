@@ -21,8 +21,8 @@ Format (confirmed by parsing a real .clpk byte-for-byte):
 
 Usage:
     python build_clpk.py common.zip --output espanol.clpk \\
-        --author "ArkadelaTierra" --language es \\
-        --download-url "https://github.com/arkwedi/dqx-hispano/releases/download/nightly/common.zip"
+        --author "Expreso-Terrenal (Normal)" --language es \\
+        --download-url "https://github.com/<owner>/<repo>/releases/download/nightly/espanol.clpk"
 
     --max-chars-per-line N / --max-lines-per-box N / --custom-translations-url URL
                                   optional header fields, validated with dqxclarity's ranges.
