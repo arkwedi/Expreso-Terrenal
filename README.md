@@ -8,7 +8,7 @@ Este es un proyecto de fans para fans, es necesario añadir que existen traducci
 Para contribuir a la traducción, contáctame por los siguientes medios para otorgar permisos de edición en la plataforma en la que trabajamos.
 - Email: arkeienflur@gmail.com
 - Discord:
-- Servidor de Discord:
+- Servidor de Discord: https://discord.gg/CUzte7Z4b
 
 ## Contenido de este paquete
 
@@ -26,7 +26,7 @@ Para contribuir a la traducción, contáctame por los siguientes medios para oto
 
 1. Descarga "espanol.clpk" o "espanol_exp.clpk" de lanzamiento nightly mas reciente.
 2. Dirigete a https://github.com/dqx-translation-project/dqxclarity/releases/latest y descarga dqxclarity. Si ya eres un jugador recurrente de DQX salta este paso porque seguro ya lo tienes.
-3. Al ejecutar dqxclarity, y haber hecho su configuración respectiva (se instala python, algunas dependencias, ingresar tu código API de traducción, etc), dirigete a la pestaña "Language" y selecciona "Load from File...", escoge "espanol.clpk", espera que aparezca en el listado de idiomas, desactiva la traducción inglesa y deja solamente la española activa. 
+3. Al ejecutar dqxclarity, y haber hecho su configuración respectiva (se instala python, algunas dependencias, ingresar tu código API de traducción, etc), dirigete a la pestaña "Language" y selecciona "Load from File...", escoge "espanol.clpk", espera que aparezca en el listado de idiomas, desactiva la traducción inglesa y deja solamente la española activa.
 4. De ahora en adelante para tomar las actualizaciones recientes, el mismo dqxclarity se encargará de ello ya que tiene un botón dedicado que dice "Check for updates", sumado de una checkbox que permite descargas automáticas, esperas unos segundos y se tomarán los cambios del nighly mas reciente de este repositorio.
 
 ## Repositorio
